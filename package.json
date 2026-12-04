@@ -1,0 +1,10 @@
+{
+  "name": "mid-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MID clinic dashboard: hourly read-only Google Ads pull plus a signed-in web app. No Claude at runtime.",
+  "scripts": { "start": "node server.mjs", "pull": "node pull.mjs" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "google-ads-api": "^24.1.0" }
+}

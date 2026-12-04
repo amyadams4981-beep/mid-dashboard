@@ -1,0 +1,20 @@
+{
+  "login_customer_id": "5834470129",
+  "clinics": [
+    { "k": "wat", "name": "Wattle Park Dental",      "city": "Wattle Park", "cid": "3386707576", "booking": [] },
+    { "k": "wn",  "name": "Winthrop Village Dental", "city": "Winthrop",    "cid": "8648922144", "booking": ["Winthrop_booking_confirmed$"] },
+    { "k": "ked", "name": "Kedron Family Dental",    "city": "Kedron",      "cid": "9635801243", "booking": ["Booking_Confirmed_Kedron$"] },
+    { "k": "moo", "name": "Moorooka Dental Care",    "city": "Moorooka",    "cid": "8902885619", "booking": ["Booking_Confirmed_moorooka$"] },
+    { "k": "spr", "name": "Springfield Dental",      "city": "Springfield", "cid": "3321041713", "booking": ["Booking C[Oo]nfirmation"] },
+    { "k": "pdr", "name": "Perth Dental Rooms",      "city": "Perth",       "cid": "4305887544", "booking": ["^Book APPT LEAD$", "perthdentalrooms\\.com\\.au \\(web\\) Booking_Confirmed$"] },
+    { "k": "mqd", "name": "Mindarie Quinns Dental",  "city": "Mindarie",    "cid": "9697236199", "booking": ["Mindarie_booking_confirmed$"] },
+    { "k": "coo", "name": "Coolamon Dental",         "city": "Ellenbrook",  "cid": "9668337500", "booking": ["^Booking_confirmation$"] },
+    { "k": "kal", "name": "Kallangur Dental",        "city": "Kallangur",   "cid": "7415831091", "booking": ["^Book appointment$"] },
+    { "k": "bel", "name": "Belmont Dental",          "city": "Belmont",     "cid": "7024327064", "booking": ["Booking_confirmation_belmont$"] }
+  ],
+  "boxly": "^Boxly Lead Qualified$",
+  "thanks": "thank[_ ]?you",
+  "history_days": 35,
+  "hourly_days": 7,
+  "light_days": 3
+}

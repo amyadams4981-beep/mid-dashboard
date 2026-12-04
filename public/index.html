@@ -1,0 +1,171 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d7c88"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><title>Practice Dashboard</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap"><style>
+/* Layout: one phone-width column (max 480px). Login screen, then app with sticky top bar and bottom tab bar */
+:root{--bg:#eef4f5;--outer:#dfe9eb;--panel:#ffffff;--fg:#10262d;--mut:#5c7279;--line:#d7e3e6;--accent:#0d7c88;--accentfg:#ffffff;--soft:#e2f2f4;--good:#1b7a3d;--goodbg:#e4f4ea;--bad:#b3261e;--badbg:#fbe9e7;--warn:#8a6100;--warnbg:#fbf1d6;--bar:#0d7c88;--bar2:#8fcad1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a1f;--outer:#08121540;--panel:#15262d;--fg:#e6f0f2;--mut:#93aab1;--line:#26393f;--accent:#4fc3cf;--accentfg:#06222a;--soft:#17353b;--good:#6fd394;--goodbg:#173225;--bad:#ff8a80;--badbg:#3a1d1b;--warn:#f0c75e;--warnbg:#352b10;--bar:#4fc3cf;--bar2:#2b6b73;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1a1f;--outer:#08121540;--panel:#15262d;--fg:#e6f0f2;--mut:#93aab1;--line:#26393f;--accent:#4fc3cf;--accentfg:#06222a;--soft:#17353b;--good:#6fd394;--goodbg:#173225;--bad:#ff8a80;--badbg:#3a1d1b;--warn:#f0c75e;--warnbg:#352b10;--bar:#4fc3cf;--bar2:#2b6b73;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5;padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+h1,h2,h3,.num{font-family:Sora,Inter,sans-serif}
+h1,h2,h3{margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+.app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative}
+@media(min-width:520px){body{background:var(--outer)}.app{box-shadow:0 0 0 1px var(--line),0 20px 60px #0003}}
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* login */
+.login{padding-block:44px 32px;display:flex;flex-direction:column;gap:18px}
+.brand{font-family:Sora,sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.login h1{font-size:30px;line-height:1.15}
+.login p{margin:0;color:var(--mut)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;font-weight:600}
+.field input{padding:13px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);min-height:48px}
+.field input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{background:var(--accent);color:var(--accentfg);border:0;border-radius:8px;min-height:48px;padding:0 18px;font-weight:600;cursor:pointer}
+.btn.ghost{background:var(--panel);color:var(--fg);border:1px solid var(--line);min-height:44px}
+.err{color:var(--bad);font-size:14px;min-height:20px}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;font-size:14px;color:var(--mut);display:flex;flex-direction:column;gap:10px}
+.demo b{color:var(--fg)}
+.demo .row{display:flex;gap:8px;flex-wrap:wrap}
+/* app chrome */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px 10px;border-bottom:1px solid var(--line)}
+.top::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.toprow h2{font-size:17px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--accent);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+.tools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+select{background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 10px;flex:1;min-width:0}
+main{padding-block:16px 96px;display:flex;flex-direction:column;gap:14px}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--panel);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+.tabs a{flex:1;text-align:center;padding:10px 4px;font-size:12px;font-weight:600;color:var(--mut);text-decoration:none;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tabs a.on{color:var(--accent)}
+.tabs svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* cards */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.card h3{font-size:15px;margin-bottom:2px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 10px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi small{display:block;color:var(--mut);font-size:12px}
+.kpi .num{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.delta{font-size:12px;font-weight:600;margin-top:2px}
+.up{color:var(--good)}.down{color:var(--bad)}.flat{color:var(--mut)}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:116px 1fr 34px;align-items:center;gap:8px;font-size:13px}
+.bar .t{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--bar);border-radius:5px}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+svg.chart{width:100%;height:auto;display:block}
+svg.chart text{fill:var(--mut);font-size:10px;font-family:Inter,sans-serif}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer;min-height:36px}
+.chip.on{background:var(--accent);color:var(--accentfg);border-color:var(--accent)}
+.call{display:grid;grid-template-columns:54px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+.call:last-child{border-bottom:0}
+.call .tm{font-family:Sora,sans-serif;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+.call .tm small{display:block;font-family:Inter,sans-serif;font-weight:400;color:var(--mut);font-size:11px}
+.call .d{font-size:14px;min-width:0}
+.call .d small{display:block;color:var(--mut);font-size:12px}
+.tag{font-size:11px;font-weight:600;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.tag.booked{background:var(--goodbg);color:var(--good)}.tag.answered{background:var(--soft);color:var(--accent)}.tag.missed{background:var(--badbg);color:var(--bad)}.tag.hidden{background:var(--warnbg);color:var(--warn)}
+.new{animation:flash 2.4s ease-out}
+@keyframes flash{from{background:var(--soft)}to{background:transparent}}
+.rank{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--line);width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0;cursor:pointer}
+.rank:last-child{border-bottom:0}
+.rank b{font-family:Sora,sans-serif}
+.rank small{color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}
+.note b{color:var(--fg)}
+.sync{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sync small{color:var(--mut)}
+</style></head><body><div class="app" id="app"></div><script>let D=null,user=null,tab='overview',cur=null,mon=null,per=null,filt='all',hsel=null,pollTimer=null,loginMsg='';
+const $app=document.getElementById('app');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>n==null||isNaN(n)?'n/a':'$'+Math.round(n).toLocaleString('en-AU');
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MF=['January','February','March','April','May','June','July','August','September','October','November','December'],DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const pd=s=>new Date(s+'T00:00:00Z');
+const addD=(s,n)=>{const d=pd(s);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const dlab=s=>{const d=pd(s);return DN[d.getUTCDay()]+' '+d.getUTCDate()+' '+MN[d.getUTCMonth()]};
+const monday=s=>{const d=pd(s);const w=(d.getUTCDay()+6)%7;return addD(s,-w)};
+const h12=h=>(h%12||12)+':00 '+(h<12?'AM':'PM');
+const C=k=>D.clinics.find(c=>c.k===k);
+const ico={overview:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',clinics:'<path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6"/>',account:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'};
+async function api(p,opt){const r=await fetch(p,Object.assign({credentials:'same-origin'},opt));if(r.status===401&&p!=='/api/login'){user=null;D=null;render();throw new Error('auth')}return r}
+function todayKey(){return D.clinics.reduce((m,c)=>c.today>m?c.today:m,'')}
+function allDays(){const s=new Set();D.clinics.forEach(c=>Object.keys(c.days).forEach(d=>s.add(d)));return [...s].sort()}
+function rangeOf(p){const [t,v]=[p[0],p.slice(2)];const ds=allDays();if(t==='d')return [v];if(t==='w'){const a=[];for(let i=0;i<7;i++)a.push(addD(v,i));return a}return ds.filter(d=>d.slice(0,7)===p.slice(2))}
+function perLabel(p){if(p[0]==='d')return dlab(p.slice(2))+' '+p.slice(2,6);if(p[0]==='w'){const a=p.slice(2),b=addD(a,6);return pd(a).getUTCDate()+(pd(a).getUTCMonth()!==pd(b).getUTCMonth()?' '+MN[pd(a).getUTCMonth()]:'')+' to '+pd(b).getUTCDate()+' '+MN[pd(b).getUTCMonth()]+' '+b.slice(0,4)}const[y,m]=p.slice(2).split('-');return MF[+m-1]+' '+y}
+function agg(c,p){
+ const rg=rangeOf(p);const single=p[0]==='d';const day=single?c.days[p.slice(2)]:null;const useH=single&&hsel!=null&&day&&day.h;
+ const have=rg.filter(d=>c.days[d]);
+ let calls=c.calls.filter(x=>rg.includes(x.date));
+ if(useH)calls=calls.filter(x=>parseInt(x.time)===hsel);
+ const o={none:!have.length&&!calls.length};
+ const S=f=>useH?0:have.reduce((a,d)=>a+(c.days[d][f]||0),0);
+ if(useH){const hh=day.h[hsel];o.spend=hh.c;o.bk=hh.b;o.bx=hh.x;o.ty=hh.t}else{o.spend=S('cost');o.bk=S('bk');o.bx=S('bx');o.ty=S('ty')}
+ o.bk=Math.round(o.bk);o.bx=Math.round(o.bx);o.ty=Math.round(o.ty);
+ o.calls=calls.length;o.ad=calls.filter(x=>x.src==='A').length;o.web=o.calls-o.ad;o.answered=calls.filter(x=>x.ans).length;o.missed=o.calls-o.answered;
+ o.leads=o.calls+(c.k==='wat'?0:o.bk)+o.bx+o.ty;o.cpl=o.leads?o.spend/o.leads:null;
+ o.hours=Array(24).fill(0);calls.forEach(x=>o.hours[parseInt(x.time)]++);
+ o.logs=calls;o.days=have.length;o.rg=rg;return o}
+function periodsFor(m){const ds=allDays().filter(d=>d.slice(0,7)===m);const wk=[...new Set(ds.map(monday))];return {ds,wk}}
+function setDefaults(){const t=todayKey();mon=t.slice(0,7);per='d:'+t;hsel=null;cur=bestClinic()}
+function bestClinic(){const r=D.clinics.map(c=>({k:c.k,o:agg(c,per)})).sort((a,b)=>(a.o.cpl==null?1e9:a.o.cpl)-(b.o.cpl==null?1e9:b.o.cpl));return r[0].k}
+function chart(hours){const mx=Math.max(1,...hours),W=336,H=110,bw=W/24;let s='<svg class="chart" viewBox="0 0 '+W+' '+(H+16)+'" role="img" aria-label="Calls by hour of day">';
+ hours.forEach((v,i)=>{const h=v/mx*H;s+='<rect x="'+(i*bw+1.5)+'" y="'+(H-h)+'" width="'+(bw-3)+'" height="'+Math.max(h,v?2:0)+'" rx="2" fill="var(--bar)"/>'});
+ [0,6,9,12,15,18,21].forEach(i=>{s+='<text x="'+(i*bw+bw/2)+'" y="'+(H+13)+'" text-anchor="middle">'+(i===0?'12am':i<12?i+'am':i===12?'12pm':(i-12)+'pm')+'</text>'});
+ return s+'<line x1="0" x2="'+W+'" y1="'+H+'" y2="'+H+'" stroke="var(--line)"/></svg>'}
+const bars=rows=>{const mx=Math.max(1,...rows.map(x=>x[1]));return '<div class="bars">'+rows.map(([n,v,c])=>'<div class="bar"><span>'+esc(n)+'</span><span class="t"><i style="width:'+v/mx*100+'%'+(c?';background:'+c:'')+'"></i></span><b>'+v+'</b></div>').join('')+'</div>'};
+const kpi=(l,v,sub)=>'<div class="kpi"><small>'+l+'</small><div class="num">'+v+'</div>'+(sub||'')+'</div>';
+function delta(a,b,lowGood){const p=b?Math.round((a-b)/b*100):null;if(p==null)return '';if(p===0)return '<div class="delta flat">same as last week</div>';const good=lowGood?p<0:p>0;return '<div class="delta '+(good?'up':'down')+'">'+(p>0?'▲':'▼')+' '+Math.abs(p)+'% vs last week</div>'}
+function callRow(x){const cat=x.ans?'answered':'missed';return '<div class="call"><div class="tm">'+esc(x.time)+'<small>'+esc(x.date.slice(8)+'/'+x.date.slice(5,7))+'</small></div><div class="d">'+(x.src==='A'?'Ad call':'Website call')+'<small>'+esc(x.camp||'')+' · '+Math.floor(x.dur/60)+'m '+(x.dur%60)+'s</small></div><span class="tag '+cat+'">'+(x.ans?'Answered':'Not answered')+'</span></div>'}
+function callsSection(o){const f={all:()=>true,ad:x=>x.src==='A',web:x=>x.src!=='A',missed:x=>!x.ans}[filt];const all=o.logs.slice().sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).filter(f);
+ return '<div class="chips">'+[['all','All'],['ad','Ad calls'],['web','Website calls'],['missed','Not answered']].map(([k,n])=>'<button class="chip '+(filt===k?'on':'')+'" data-f="'+k+'">'+n+'</button>').join('')+'</div><div class="card"><h3>Calls</h3><p class="sub">'+esc(perLabel(per))+' · '+all.length+' calls'+(all.length>80?', showing the latest 80':'')+'. Phone numbers are not shown.</p>'+(all.length?all.slice(0,80).map(callRow).join(''):'<p class="sub">No calls match.</p>')+'</div>'}
+function timeSel(c){const d=per.slice(2),day=c.days[d];if(per[0]!=='d'||!day||!day.h)return '';const isT=d===c.today;const last=isT?Math.max(0,...c.calls.filter(x=>x.date===d).map(x=>parseInt(x.time)),...day.h.map((x,i)=>x.c>0?i:0)):23;
+ let o='<option value="all" '+(hsel==null?'selected':'')+'>'+(isT?'Whole day so far (live)':'Whole day')+'</option>';for(let h=Math.max(0,last-14);h<=last;h++)o+='<option value="'+h+'" '+(hsel===h?'selected':'')+'>'+h12(h)+' to '+h12(h+1)+' only</option>';
+ return '<div class="card sync"><div><b>'+(isT?'Today, refreshed every hour':esc(dlab(d)))+'</b><br><small>'+(hsel!=null?'Showing '+h12(hsel)+' to '+h12(hsel+1)+' only':(isT?'Part day, up to the last refresh':'Whole day'))+'</small></div><select id="ts" aria-label="Show data for" style="flex:none;width:auto;min-width:170px">'+o+'</select></div>'}
+function overview(c){const o=agg(c,per);const st=D.status[c.k];
+ let warn='';if(st&&!st.ok)warn='<div class="card" style="border-color:var(--bad)"><b>Not read</b><p class="sub">Google Ads could not be read for this clinic. The figures below are from the last good read ('+esc(st.lastRead?new Date(st.lastRead).toLocaleString('en-AU'):'none')+').</p></div>';
+ if(o.none)return warn+timeSel(c)+'<div class="card"><h3>No data for this period</h3><p class="sub">'+esc(c.name)+' has nothing recorded for '+esc(perLabel(per))+'.</p></div>';
+ let pv=null;if(per[0]==='w'){const pk='w:'+addD(per.slice(2),-7);const q=agg(c,pk);if(!q.none)pv=q}
+ const bk=c.k==='wat'?'n/a':o.bk;
+ return warn+timeSel(c)+'<div class="kpis">'+kpi('Ad spend',money(o.spend),pv?delta(o.spend,pv.spend,true).replace(/up|down/,'flat'):'')+kpi('Calls',o.calls,pv?delta(o.calls,pv.calls):'')+kpi('Cost per lead',money(o.cpl),'<div class="delta flat">'+o.leads+' leads</div>')+kpi('Booking confirmations',bk)+kpi('Boxly qualified leads',o.bx)+kpi('Thank-you page enquiries',o.ty)+'</div>'
+ +'<div class="card"><h3>Where leads came from</h3><p class="sub">'+esc(perLabel(per))+'</p>'+bars([['Calls from ads',o.ad],['Website calls',o.web],['Booking confirmations',c.k==='wat'?0:o.bk],['Boxly qualified leads',o.bx],['Thank-you page enquiries',o.ty]])+'</div>'
+ +'<div class="card"><h3>Calls by time of day</h3><p class="sub">'+o.calls+' calls</p>'+chart(o.hours)+'</div>'+callsSection(o)}
+function clinicsView(){const rows=D.clinics.map(c=>({c,o:agg(c,per)})).filter(x=>!x.o.none).sort((a,b)=>(a.o.cpl==null?1e9:a.o.cpl)-(b.o.cpl==null?1e9:b.o.cpl));
+ return perSelHtml()+'<div class="card"><h3>All clinics</h3><p class="sub">'+esc(perLabel(per))+', lowest cost per lead first. Tap a clinic to open it.</p>'+rows.map(({c,o})=>'<button class="rank" data-c="'+c.k+'"><b>'+esc(c.name)+'</b><b class="num">'+money(o.cpl)+'</b><small>'+o.leads+' leads · '+o.calls+' calls</small><small style="text-align:right">'+money(o.spend)+' spend</small></button>').join('')+'</div>'}
+function account(){const bad=D.clinics.filter(c=>D.status[c.k]&&!D.status[c.k].ok);
+ return '<div class="card"><h3>'+esc(user.name)+'</h3><p class="sub">'+(user.clinics==='all'?'Team access: all clinics':'Clinic access')+'</p><button class="btn" id="out">Sign out</button></div>'
+ +'<div class="card"><h3>Data</h3><p class="note">Last pulled from Google Ads: '+esc(D.pulledAt?new Date(D.pulledAt).toLocaleString('en-AU'):'unknown')+'. Accounts read: '+(D.clinics.length-bad.length)+' of '+D.clinics.length+'. The page checks for new data every 5 minutes. Google updates clicks and cost hourly, but conversions can take longer, so today is a part day.'+(bad.length?' Not read: '+bad.map(c=>esc(c.name)).join(', ')+'.':'')+'</p></div>'}
+function perSelHtml(){const t=todayKey();const months=[...new Set(allDays().map(d=>d.slice(0,7)))].sort().reverse();if(!months.includes(mon))mon=months[0];
+ const {ds,wk}=periodsFor(mon);
+ const opt=(v,l)=>'<option value="'+v+'" '+(per===v?'selected':'')+'>'+l+'</option>';
+ return '<div class="tools"><select id="ms" aria-label="Month">'+months.map(m=>'<option value="'+m+'" '+(m===mon?'selected':'')+'>'+MF[+m.slice(5)-1]+' '+m.slice(0,4)+'</option>').join('')+'</select><select id="ps" aria-label="Date">'+opt('m:'+mon,'Whole month')+'<optgroup label="Weeks">'+wk.slice().reverse().map(w=>opt('w:'+w,perLabel('w:'+w).replace(' '+w.slice(0,4),''))).join('')+'</optgroup><optgroup label="Days">'+ds.slice().reverse().map(d=>opt('d:'+d,dlab(d)+(d===t?' (today)':''))).join('')+'</optgroup></select></div>'}
+function login(){$app.innerHTML='<div class="login pad"><div class="brand">One Stop Dental Marketing</div><h1>Practice Dashboard</h1><p>Sign in to see your enquiries, calls and ad results, refreshed every hour.</p><form id="f" class="login" style="padding:0;gap:14px" autocomplete="on"><div class="field"><label for="em">Username</label><input id="em" autocomplete="username" autocapitalize="none" required></div><div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></div><div class="err" id="err" role="alert">'+esc(loginMsg)+'</div><button class="btn" type="submit">Sign in</button></form></div>';
+ document.getElementById('f').onsubmit=async e=>{e.preventDefault();const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:document.getElementById('em').value,password:document.getElementById('pw').value})});if(!r.ok){loginMsg=(await r.json()).error||'Could not sign in.';login();return}loginMsg='';await boot()}}
+function render(){if(!user||!D){login();return}
+ if(!D.clinics.length){$app.innerHTML='<div class="login pad"><div class="brand">One Stop Dental Marketing</div><h1>Loading data</h1><p>The first Google Ads pull is running. This page tries again by itself.</p></div>';return}
+ const tabs=[['overview','Overview']];if(user.clinics==='all'||user.clinics.length>1)tabs.push(['clinics','Clinics']);tabs.push(['account','Account']);
+ if(!tabs.some(t=>t[0]===tab))tab='overview';
+ const c=C(cur)||D.clinics[0];
+ const body=tab==='overview'?overview(c):tab==='clinics'?clinicsView():account();
+ const sorted=D.clinics.map(x=>({x,o:agg(x,per)})).sort((a,b)=>(a.o.cpl==null?1e9:a.o.cpl)-(b.o.cpl==null?1e9:b.o.cpl)).map(r=>r.x);
+ const showSel=tab==='overview'&&D.clinics.length>1;
+ $app.innerHTML='<div class="top pad"><div class="toprow"><h2>'+esc(tab==='clinics'?'Clinics':tab==='account'?'Account':c.name)+'</h2><span class="pill"><span class="dot"></span>Updated '+esc(D.pulledAt?new Date(D.pulledAt).toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'}):'—')+'</span></div>'
+ +(showSel?'<div class="tools"><select id="cs" aria-label="Clinic">'+sorted.map(x=>'<option value="'+x.k+'" '+(x.k===cur?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select></div>':'')
+ +(tab==='overview'?perSelHtml():'')+'</div><main class="pad">'+body+'</main><nav class="tabs" aria-label="Main">'+tabs.map(([k,n])=>'<a href="#'+k+'" class="'+(tab===k?'on':'')+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ico[k]+'</svg>'+n+'</a>').join('')+'</nav>';
+ const q=s=>document.getElementById(s);
+ if(q('cs'))q('cs').onchange=e=>{cur=e.target.value;render()};
+ if(q('ms'))q('ms').onchange=e=>{mon=e.target.value;per='m:'+mon;hsel=null;render()};
+ if(q('ps'))q('ps').onchange=e=>{per=e.target.value;hsel=null;render()};
+ if(q('ts'))q('ts').onchange=e=>{hsel=e.target.value==='all'?null:+e.target.value;render()};
+ if(q('out'))q('out').onclick=async()=>{await fetch('/api/logout',{method:'POST'});user=null;D=null;clearInterval(pollTimer);login()};
+ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;render()});
+ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cur=b.dataset.c;tab='overview';location.hash='overview';render()})}
+async function loadData(){const r=await api('/api/data');D=await r.json()}
+async function boot(){try{const r=await fetch('/api/me',{credentials:'same-origin'});if(!r.ok){user=null;login();return}user=await r.json();await loadData();if(D.clinics.length)setDefaults();if(user.clinics!=='all'&&user.clinics.length)cur=user.clinics[0];render();clearInterval(pollTimer);pollTimer=setInterval(async()=>{try{await loadData();if(!cur&&D.clinics.length)setDefaults();render()}catch(e){}},D.clinics.length?300000:15000)}catch(e){login()}}
+addEventListener('hashchange',()=>{const h=(location.hash||'').slice(1);if(user&&D&&['overview','clinics','account'].includes(h)){tab=h;render();scrollTo(0,0)}});
+boot();
+</script></body></html>
